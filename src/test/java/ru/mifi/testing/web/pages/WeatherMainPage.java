@@ -1,9 +1,12 @@
 package ru.mifi.testing.web.pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+
 
 /**
  * Page Object для страниц Яндекс.Погоды
@@ -53,8 +56,26 @@ public class WeatherMainPage {
      * Переход через меню на страницу "Карта осадков"
      */
     public void openPrecipitationMap() {
-        driver.findElement(precipitationMapMenuItem).click();
+        WebElement menuItem = driver.findElement(precipitationMapMenuItem);
+
+        String href = menuItem.getAttribute("href");
+
+        if (href == null || href.isBlank()) {
+            throw new IllegalStateException(
+                    "У пункта меню 'Карта осадков' отсутствует атрибут href"
+            );
+        }
+
+        driver.get(href);
     }
+
+    public void openPrecipitationMapViaJsClick() {
+        WebElement menuItem = driver.findElement(precipitationMapMenuItem);
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", menuItem);
+    }
+
 
     /* ===================== Search ===================== */
 
