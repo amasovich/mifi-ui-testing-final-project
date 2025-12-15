@@ -40,6 +40,10 @@ public class WeatherMainPage {
     private final By leftNavigationMenu =
             By.xpath("//nav");
 
+    // Главное навигационное меню
+    private final By headerNavigationMenu =
+            By.cssSelector("nav.AppHeaderNavigation_navigationBlock__1OW18");
+
     // Текущий город (плейсхолдер)
     private final By currentCityPlaceholder =
             By.cssSelector("span.Suggest_placeholder__wgCdr");
@@ -51,6 +55,9 @@ public class WeatherMainPage {
     // Первая подсказка в списке
     private final By firstSuggestion =
             By.cssSelector("li.SuggestItem");
+
+
+
 
 
     /* ===================== Open pages ===================== */
@@ -152,6 +159,19 @@ public class WeatherMainPage {
         suggestion.click();
     }
 
+    /**
+     * Проверка отображения строки поиска города
+     */
+    public boolean isSearchInputDisplayed() {
+        return driver.findElement(searchInput).isDisplayed();
+    }
+
+    /**
+     * Проверка отображения текущего города (placeholder в поиске)
+     */
+    public boolean isCurrentCityDisplayed() {
+        return driver.findElement(currentCityPlaceholder).isDisplayed();
+    }
 
 
     /* ===================== Getters ===================== */
@@ -181,9 +201,22 @@ public class WeatherMainPage {
     }
 
     /**
-     * Проверка отображения левого навигационного меню
+     * Проверка отображения навигационного меню
      */
-    public boolean isLeftMenuDisplayed() {
-        return driver.findElement(leftNavigationMenu).isDisplayed();
+//    public boolean isLeftMenuDisplayed() {
+//        return driver.findElement(leftNavigationMenu).isDisplayed();
+//    }
+    public boolean isHeaderNavigationMenuDisplayed() {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+            WebElement menu = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(headerNavigationMenu)
+            );
+            return menu.isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
+
+
 }
