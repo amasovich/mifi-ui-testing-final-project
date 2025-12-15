@@ -40,6 +40,19 @@ public class WeatherMainPage {
     private final By leftNavigationMenu =
             By.xpath("//nav");
 
+    // Текущий город (плейсхолдер)
+    private final By currentCityPlaceholder =
+            By.cssSelector("span.Suggest_placeholder__wgCdr");
+
+    // Кликабельный placeholder (обёртка)
+    private final By searchPlaceholderContainer =
+            By.cssSelector("p.Suggest_label__container__fJKa9");
+
+    // Первая подсказка в списке
+    private final By firstSuggestion =
+            By.cssSelector("li.SuggestItem");
+
+
     /* ===================== Open pages ===================== */
 
     /**
@@ -84,12 +97,62 @@ public class WeatherMainPage {
      *
      * @param cityName название города
      */
+//    public void searchCity(String cityName) {
+//        WebElement input = driver.findElement(searchInput);
+//        input.click();
+//        input.clear();
+//        input.sendKeys(cityName);
+//        input.sendKeys(Keys.ENTER);
+//    }
+
+//    public void searchCity(String cityName) {
+//        WebElement input = driver.findElement(searchInput);
+//
+//        ((JavascriptExecutor) driver)
+//                .executeScript("arguments[0].focus();", input);
+//
+//        input.sendKeys(cityName);
+//        input.sendKeys(Keys.ENTER);
+//    }
+
+//    public void searchCity(String cityName) {
+//
+//        // 1. Кликаем по placeholder (реальный кликабельный элемент)
+//        driver.findElement(searchPlaceholderContainer).click();
+//
+//        // 2. Теперь input гарантированно активен
+//        WebElement input = driver.findElement(searchInput);
+//
+//        input.sendKeys(cityName);
+//
+//        // 3. Небольшая пауза — даём появиться подсказкам
+//        try {
+//            Thread.sleep(500);
+//        } catch (InterruptedException ignored) {}
+//
+//        // 4. Enter — подтверждаем выбор
+//        input.sendKeys(Keys.ENTER);
+//    }
+
     public void searchCity(String cityName) {
+
+        // 1. Клик по placeholder (реальный пользовательский клик)
+        driver.findElement(searchPlaceholderContainer).click();
+
         WebElement input = driver.findElement(searchInput);
-        input.clear();
         input.sendKeys(cityName);
-        input.sendKeys(Keys.ENTER);
+
+        // 2. Ждём появления подсказок
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebElement suggestion = wait.until(
+                ExpectedConditions.elementToBeClickable(firstSuggestion)
+        );
+
+        // 3. Кликаем по первой подсказке
+        suggestion.click();
     }
+
+
 
     /* ===================== Getters ===================== */
 
@@ -112,7 +175,7 @@ public class WeatherMainPage {
      * отображаемого в строке поиска
      */
     public String getCurrentCity() {
-        return driver.findElement(currentCityLabel)
+        return driver.findElement(currentCityPlaceholder)
                 .getText()
                 .trim();
     }

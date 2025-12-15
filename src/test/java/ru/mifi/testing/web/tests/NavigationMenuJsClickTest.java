@@ -13,8 +13,7 @@ public class NavigationMenuJsClickTest extends BaseWebTest {
      * JS-клик в SPA может быть нестабильным,
      * оставлен для сравнения подходов.
      */
-    @Disabled
-    @Test
+    @Test(enabled = false)
     public void shouldOpenPrecipitationMapViaJsClick() {
         WeatherMainPage page = new WeatherMainPage(driver);
 
