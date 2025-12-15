@@ -56,7 +56,21 @@ public class WeatherMainPage {
     private final By firstSuggestion =
             By.cssSelector("li.SuggestItem");
 
+    // Основной блок текущей погоды
+    private By currentWeatherBlock =
+            By.cssSelector("div[class*='AppFact_wrap']");
 
+    // Футтер
+    private By footer =
+            By.cssSelector("footer[class*='AppFooter_footer']");
+
+    // SEO-блок в футтере
+    private By footerSeoText =
+            By.cssSelector("div[class*='seoAbout']");
+
+    // Копирайт ЯНДЕКС
+    private By footerCopyright =
+            By.cssSelector("p[class*='AppFooterCopyright']");
 
 
 
@@ -99,11 +113,7 @@ public class WeatherMainPage {
 
     /* ===================== Search ===================== */
 
-    /**
-     * Поиск города через строку поиска
-     *
-     * @param cityName название города
-     */
+
 //    public void searchCity(String cityName) {
 //        WebElement input = driver.findElement(searchInput);
 //        input.click();
@@ -140,7 +150,11 @@ public class WeatherMainPage {
 //        // 4. Enter — подтверждаем выбор
 //        input.sendKeys(Keys.ENTER);
 //    }
-
+    /**
+     * Поиск города через строку поиска
+     *
+     * @param cityName название города
+     */
     public void searchCity(String cityName) {
 
         // 1. Клик по placeholder (реальный пользовательский клик)
@@ -160,6 +174,21 @@ public class WeatherMainPage {
     }
 
     /**
+     * Проверка отображения навигационного меню
+     */
+    public boolean isHeaderNavigationMenuDisplayed() {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+            WebElement menu = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(headerNavigationMenu)
+            );
+            return menu.isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    /**
      * Проверка отображения строки поиска города
      */
     public boolean isSearchInputDisplayed() {
@@ -171,6 +200,34 @@ public class WeatherMainPage {
      */
     public boolean isCurrentCityDisplayed() {
         return driver.findElement(currentCityPlaceholder).isDisplayed();
+    }
+
+    /**
+     * Проверка отображения основного блока температуры
+     */
+    public boolean isCurrentWeatherBlockDisplayed() {
+        return driver.findElement(currentWeatherBlock).isDisplayed();
+    }
+
+    /**
+     * Проверка отображения футтера
+     */
+    public boolean isFooterDisplayed() {
+        return driver.findElement(footer).isDisplayed();
+    }
+
+    /**
+     * Проверка отображения SEO-блока в футтере
+     */
+    public boolean isFooterSeoTextDisplayed() {
+        return driver.findElement(footerSeoText).isDisplayed();
+    }
+
+    /**
+     * Проверка отображения копирайта ЯНДЕКС в футтере
+     */
+    public boolean isFooterCopyrightDisplayed() {
+        return driver.findElement(footerCopyright).isDisplayed();
     }
 
 
@@ -198,24 +255,6 @@ public class WeatherMainPage {
         return driver.findElement(currentCityPlaceholder)
                 .getText()
                 .trim();
-    }
-
-    /**
-     * Проверка отображения навигационного меню
-     */
-//    public boolean isLeftMenuDisplayed() {
-//        return driver.findElement(leftNavigationMenu).isDisplayed();
-//    }
-    public boolean isHeaderNavigationMenuDisplayed() {
-        try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-            WebElement menu = wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(headerNavigationMenu)
-            );
-            return menu.isDisplayed();
-        } catch (TimeoutException e) {
-            return false;
-        }
     }
 
 

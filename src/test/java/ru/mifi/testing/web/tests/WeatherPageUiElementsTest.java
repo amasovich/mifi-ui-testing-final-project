@@ -42,5 +42,28 @@ public class WeatherPageUiElementsTest extends BaseWebTest {
                 "Верхнее навигационное меню не отображается"
         );
 
+        // 6. Проверяем основной блок погоды
+        Assert.assertTrue(
+                page.isCurrentWeatherBlockDisplayed(),
+                "Блок текущей погоды не отображается"
+        );
+
+        // 7. Проверяем футтер
+        Assert.assertTrue(
+                page.isFooterDisplayed(),
+                "Футтер страницы не отображается"
+        );
+
+        // 8. Проверяем SEO-блок в футтере
+        Assert.assertTrue(
+                page.isFooterSeoTextDisplayed(),
+                "SEO-блок страницы не отображается"
+        );
+
+        // 9. Проверяем копирайт в футтере
+        Assert.assertTrue(
+                page.isFooterCopyrightDisplayed(),
+                "Копирайт страницы не отображается"
+        );
     }
 }
