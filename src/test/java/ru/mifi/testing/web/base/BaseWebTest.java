@@ -6,10 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-
-import java.io.InputStream;
-import java.time.Duration;
-import java.util.Properties;
+import ru.mifi.testing.web.config.WebTestConfig;
 
 public abstract class BaseWebTest {
 
@@ -19,36 +16,19 @@ public abstract class BaseWebTest {
 
     @BeforeMethod
     public void setUp() {
-        Properties properties = new Properties();
+        baseUrl = WebTestConfig.getBaseUrl();
 
-        try (InputStream input = getClass()
-                .getClassLoader()
-                .getResourceAsStream("web-test.properties")) {
-
-            if (input == null) {
-                throw new RuntimeException("Файл web-test.properties не найден");
-            }
-            properties.load(input);
-
-        } catch (Exception e) {
-            throw new RuntimeException("Ошибка загрузки web-test.properties", e);
-        }
-
-        baseUrl = properties.getProperty("base.url");
-        String browser = properties.getProperty("browser");
-        int timeoutSeconds = Integer.parseInt(
-                properties.getProperty("timeout.seconds", "10")
-        );
-
-        if ("chrome".equalsIgnoreCase(browser)) {
+        if ("chrome".equalsIgnoreCase(WebTestConfig.getBrowser())) {
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
         } else {
-            throw new IllegalArgumentException("Неподдерживаемый браузер: " + browser);
+            throw new IllegalArgumentException(
+                    "Неподдерживаемый браузер: " + WebTestConfig.getBrowser()
+            );
         }
 
         driver.manage().window().maximize();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds));
+        wait = new WebDriverWait(driver, WebTestConfig.getTimeout());
     }
 
     @AfterMethod

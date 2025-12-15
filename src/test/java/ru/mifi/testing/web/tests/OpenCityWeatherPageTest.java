@@ -5,13 +5,18 @@ import org.testng.annotations.Test;
 import ru.mifi.testing.web.base.BaseWebTest;
 import ru.mifi.testing.web.pages.WeatherMainPage;
 
+/**
+ * Сценарий 2 — переход напрямую на страницу города
+ * Проверка корректного открытия страницы погоды Москвы
+ */
 public class OpenCityWeatherPageTest extends BaseWebTest {
 
     @Test
     public void shouldOpenMoscowWeatherPage() {
         WeatherMainPage weatherMainPage = new WeatherMainPage(driver);
 
-        weatherMainPage.openMoscowWeatherPage();
+        // Переход напрямую по URL города (конфигурируемо)
+        weatherMainPage.openPage(baseUrl + "/ru/moscow");
 
         Assert.assertTrue(
                 weatherMainPage.getCurrentUrl().contains("/pogoda/ru/moscow"),

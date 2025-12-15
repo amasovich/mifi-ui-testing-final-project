@@ -1,19 +1,46 @@
 package ru.mifi.testing.web.config;
 
+import java.io.InputStream;
 import java.time.Duration;
+import java.util.Properties;
 
-public class WebTestConfig {
+public final class WebTestConfig {
 
-    public static final String BASE_URL =
-            System.getProperty("base.url",
-                    "https://yandex.ru/pogoda");
+    private static final Properties properties = new Properties();
 
-    public static final int TIMEOUT_SECONDS =
-            Integer.parseInt(
-                    System.getProperty("timeout.seconds", "10")
-            );
+    static {
+        try (InputStream input = WebTestConfig.class
+                .getClassLoader()
+                .getResourceAsStream("web-test.properties")) {
 
-    public static Duration timeout() {
-        return Duration.ofSeconds(TIMEOUT_SECONDS);
+            if (input == null) {
+                throw new RuntimeException("Файл web-test.properties не найден");
+            }
+            properties.load(input);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Ошибка загрузки web-test.properties", e);
+        }
+    }
+
+    private WebTestConfig() {
+    }
+
+    public static String getBaseUrl() {
+        return properties.getProperty("base.url");
+    }
+
+    public static String getBrowser() {
+        return properties.getProperty("browser", "chrome");
+    }
+
+    public static int getTimeoutSeconds() {
+        return Integer.parseInt(
+                properties.getProperty("timeout.seconds", "10")
+        );
+    }
+
+    public static Duration getTimeout() {
+        return Duration.ofSeconds(getTimeoutSeconds());
     }
 }
