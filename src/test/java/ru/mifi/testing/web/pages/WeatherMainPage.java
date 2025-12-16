@@ -9,8 +9,14 @@ import org.openqa.selenium.WebElement;
 
 
 /**
- * Page Object для страниц Яндекс.Погоды
- * (главная страница, страницы городов, навигация)
+ * Page Object для страниц Яндекс.Погоды.
+ *
+ * Содержит:
+ *  - работу с поиском города
+ *  - навигацию по меню
+ *  - проверки основных UI-элементов страницы
+ *
+ * Используется в веб-автотестах проекта.
  */
 public class WeatherMainPage {
 
@@ -77,21 +83,24 @@ public class WeatherMainPage {
     /* ===================== Open pages ===================== */
 
     /**
-     * Открывает страницу по переданному URL
-     * (используется для базового сценария и городов)
+     * Открывает страницу по переданному URL.
+     * Используется в базовом сценарии и при переходах.
      */
     public void openPage(String url) {
+        System.out.println("[INFO] Opening page: " + url);
         driver.get(url);
     }
 
     /* ===================== Navigation ===================== */
 
     /**
-     * Переход через меню на страницу "Карта осадков"
+     * Переход на страницу "Карта осадков"
+     * через получение href из меню.
      */
     public void openPrecipitationMap() {
-        WebElement menuItem = driver.findElement(precipitationMapMenuItem);
+        System.out.println("[INFO] Opening precipitation map via href");
 
+        WebElement menuItem = driver.findElement(precipitationMapMenuItem);
         String href = menuItem.getAttribute("href");
 
         if (href == null || href.isBlank()) {
@@ -103,9 +112,14 @@ public class WeatherMainPage {
         driver.get(href);
     }
 
+    /**
+     * Альтернативный способ открытия "Карты осадков"
+     * через JS-клик (на случай нестабильного DOM).
+     */
     public void openPrecipitationMapViaJsClick() {
-        WebElement menuItem = driver.findElement(precipitationMapMenuItem);
+        System.out.println("[INFO] Opening precipitation map via JS click");
 
+        WebElement menuItem = driver.findElement(precipitationMapMenuItem);
         ((JavascriptExecutor) driver)
                 .executeScript("arguments[0].click();", menuItem);
     }
@@ -113,49 +127,19 @@ public class WeatherMainPage {
 
     /* ===================== Search ===================== */
 
-
-//    public void searchCity(String cityName) {
-//        WebElement input = driver.findElement(searchInput);
-//        input.click();
-//        input.clear();
-//        input.sendKeys(cityName);
-//        input.sendKeys(Keys.ENTER);
-//    }
-
-//    public void searchCity(String cityName) {
-//        WebElement input = driver.findElement(searchInput);
-//
-//        ((JavascriptExecutor) driver)
-//                .executeScript("arguments[0].focus();", input);
-//
-//        input.sendKeys(cityName);
-//        input.sendKeys(Keys.ENTER);
-//    }
-
-//    public void searchCity(String cityName) {
-//
-//        // 1. Кликаем по placeholder (реальный кликабельный элемент)
-//        driver.findElement(searchPlaceholderContainer).click();
-//
-//        // 2. Теперь input гарантированно активен
-//        WebElement input = driver.findElement(searchInput);
-//
-//        input.sendKeys(cityName);
-//
-//        // 3. Небольшая пауза — даём появиться подсказкам
-//        try {
-//            Thread.sleep(500);
-//        } catch (InterruptedException ignored) {}
-//
-//        // 4. Enter — подтверждаем выбор
-//        input.sendKeys(Keys.ENTER);
-//    }
     /**
-     * Поиск города через строку поиска
+     * Поиск города через строку поиска.
+     *
+     * Реализован максимально близко к реальному пользовательскому сценарию:
+     *  1. Клик по placeholder
+     *  2. Ввод текста
+     *  3. Выбор первой подсказки
      *
      * @param cityName название города
      */
     public void searchCity(String cityName) {
+
+        System.out.println("[INFO] Searching city: " + cityName);
 
         // 1. Клик по placeholder (реальный пользовательский клик)
         driver.findElement(searchPlaceholderContainer).click();
@@ -171,7 +155,11 @@ public class WeatherMainPage {
 
         // 3. Кликаем по первой подсказке
         suggestion.click();
+
+        System.out.println("[INFO] City selected from suggestions");
     }
+
+    /* ===================== UI Checks ===================== */
 
     /**
      * Проверка отображения навигационного меню
@@ -184,6 +172,7 @@ public class WeatherMainPage {
             );
             return menu.isDisplayed();
         } catch (TimeoutException e) {
+            System.out.println("[WARN] Header navigation menu not displayed");
             return false;
         }
     }
@@ -256,6 +245,4 @@ public class WeatherMainPage {
                 .getText()
                 .trim();
     }
-
-
 }
