@@ -1,4 +1,4 @@
-# Автоматизированные UI-тесты (МИФИ): Яндекс.Погода + Wikipedia (Android)
+# Автоматизированные UI-тесты: Яндекс.Погода + Wikipedia (Android)
 
 Проект автотестов, разработанный в рамках итогового зачётного проекта МИФИ по дисциплине «Тестирование сервисов и приложений».
 
@@ -123,6 +123,7 @@ mvn test "-Dtest=OpenWeatherPageTest"
 ```
 
 ### Пример успешного прогона
+
 ![Web tests passed](screenshots/web-all-tests-ok.png)
 
 ---
@@ -168,6 +169,7 @@ adb devices
 ```
 
 Пример (эмулятор запущен):
+
 ![Android Emulator started](screenshots/start-mobile-emulator.png)
 
 ### Установка Wikipedia APK (если требуется)
@@ -188,6 +190,7 @@ mvn test "-Dtest=OpenArticleTest"
 ```
 
 ### Пример успешного прогона
+
 ![Mobile tests passed](screenshots/mobile-all-tests-ok.png)
 
 > Примечание: предупреждение `SLF4J(W): No SLF4J providers were found` не влияет на выполнение тестов — логирование в проекте выполняется через `System.out.println`.
