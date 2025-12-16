@@ -2,8 +2,11 @@ package ru.mifi.testing.mobile.pages;
 
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.util.List;
 
 public class MainPage {
 
@@ -17,9 +20,21 @@ public class MainPage {
     private final By searchHint =
             By.id("org.wikipedia.alpha:id/search_src_text");
 
+    private final By skipButton =
+            By.id("org.wikipedia.alpha:id/fragment_onboarding_skip_button");
+
+
     public MainPage(AndroidDriver driver, WebDriverWait wait) {
         this.driver = driver;
         this.wait = wait;
+    }
+
+    public void skipOnboardingIfPresent() {
+        List<WebElement> skipButtons = driver.findElements(skipButton);
+
+        if (!skipButtons.isEmpty()) {
+            skipButtons.get(0).click();
+        }
     }
 
     /**
