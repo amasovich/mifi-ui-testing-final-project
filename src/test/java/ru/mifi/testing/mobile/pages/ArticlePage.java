@@ -12,6 +12,19 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
+/**
+ * Page Object экрана статьи мобильного приложения Wikipedia.
+ *
+ * <p>
+ * Отвечает за:
+ * <ul>
+ *     <li>закрытие всплывающих окон</li>
+ *     <li>проверку открытия статьи</li>
+ *     <li>прокрутку содержимого статьи</li>
+ *     <li>проверку доступности статьи после скролла</li>
+ * </ul>
+ * </p>
+ */
 public class ArticlePage {
 
     private final AndroidDriver driver;
@@ -19,28 +32,36 @@ public class ArticlePage {
 
     // ===== POPUPS =====
 
+    /** Кнопка закрытия всплывающего окна Wikipedia Games */
     private final By gamesPopupCloseButton =
             By.id("org.wikipedia.alpha:id/closeButton");
 
+    /** Кнопка "Got it" в окне Customize Toolbar */
     private final By customizeToolbarGotItButton =
             By.id("org.wikipedia.alpha:id/positiveButton");
 
     // ===== ARTICLE ANCHORS =====
 
+    /** Заголовок статьи */
     private final By articleTitle =
             By.id("org.wikipedia.alpha:id/view_page_title_text");
 
+    /** Верхняя панель статьи */
     private final By articleToolbar =
             By.id("org.wikipedia.alpha:id/view_page_header");
 
+    /** Кнопка навигации "Назад" */
     private final By navigateUpButton =
             AppiumBy.accessibilityId("Navigate up");
 
+    /** WebView с содержимым статьи */
     private final By articleWebView =
             By.id("org.wikipedia.alpha:id/page_web_view");
 
-    // ===== CONSTRUCTOR (НЕ ЛОМАЕМ ТЕСТЫ) =====
-
+    /**
+     * Конструктор страницы статьи.
+     * Сигнатура сохранена для совместимости с тестами.
+     */
     public ArticlePage(AndroidDriver driver, WebDriverWait wait) {
         this.driver = driver;
         this.wait = wait;
@@ -48,6 +69,12 @@ public class ArticlePage {
 
     // ===== POPUPS =====
 
+    /**
+     * Закрывает всплывающие окна, если они отображаются.
+     * <p>
+     * Метод безопасный — при отсутствии popup просто продолжается выполнение.
+     * </p>
+     */
     public void closePopupsIfPresent() {
 
         try {
@@ -55,18 +82,32 @@ public class ArticlePage {
                     .until(ExpectedConditions.visibilityOfElementLocated(gamesPopupCloseButton))
                     .click();
             System.out.println("[INFO] Wikipedia Games popup closed");
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            // popup может отсутствовать — это допустимо
+        }
 
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
                     .until(ExpectedConditions.visibilityOfElementLocated(customizeToolbarGotItButton))
                     .click();
             System.out.println("[INFO] Customize Toolbar popup closed");
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            // popup может отсутствовать — это допустимо
+        }
     }
 
     // ===== ARTICLE OPEN CHECK =====
 
+    /**
+     * Проверяет, что статья успешно открыта.
+     *
+     * <p>
+     * Проверка выполняется по нескольким "якорям":
+     * заголовок, toolbar или кнопка Navigate Up.
+     * </p>
+     *
+     * @return true — если хотя бы один якорь найден
+     */
     public boolean isOpened() {
 
         closePopupsIfPresent();
@@ -92,6 +133,11 @@ public class ArticlePage {
 
     // ===== AFTER SCROLL CHECK =====
 
+    /**
+     * Проверяет, что статья доступна после прокрутки.
+     *
+     * @return true — если статья по-прежнему доступна
+     */
     public boolean isArticleAvailable() {
 
         if (isElementPresent(articleWebView)) {
@@ -113,6 +159,9 @@ public class ArticlePage {
         return false;
     }
 
+    /**
+     * Универсальная проверка наличия элемента на экране.
+     */
     private boolean isElementPresent(By locator) {
         List<WebElement> elements = driver.findElements(locator);
         return !elements.isEmpty();
@@ -120,6 +169,9 @@ public class ArticlePage {
 
     // ===== SCROLL =====
 
+    /**
+     * Выполняет вертикальную прокрутку статьи вниз.
+     */
     public void scrollDown() {
 
         int height = driver.manage().window().getSize().height;
