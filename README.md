@@ -19,12 +19,9 @@ appium --version
 appium --address 127.0.0.1 --port 4723
 ```
 
-4. Запустить эмулятор (из Android Studio или):
+4. Запустить эмулятор из Android Studio:
 
-```bash
-emulator -list-avds
-emulator -avd Pixel_7_API_34
-```
+Скрин что он запущен!
 
 5. Проверить, что устройство видно:
 

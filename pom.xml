@@ -24,6 +24,22 @@
       <version>4.20.0</version>
     </dependency>
 
+    <!-- Appium Java Client -->
+    <dependency>
+      <groupId>io.appium</groupId>
+      <artifactId>java-client</artifactId>
+      <version>9.2.2</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- JUnit -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>RELEASE</version>
+      <scope>test</scope>
+    </dependency>
+
     <!-- TestNG -->
     <dependency>
       <groupId>org.testng</groupId>
@@ -38,12 +54,6 @@
       <artifactId>webdrivermanager</artifactId>
       <version>5.7.0</version>
     </dependency>
-      <dependency>
-          <groupId>org.junit.jupiter</groupId>
-          <artifactId>junit-jupiter</artifactId>
-          <version>RELEASE</version>
-          <scope>test</scope>
-      </dependency>
 
   </dependencies>
 
