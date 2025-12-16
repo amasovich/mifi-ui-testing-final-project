@@ -2,10 +2,12 @@ package ru.mifi.testing.mobile.pages;
 
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 public class SearchPage {
 
@@ -42,13 +44,13 @@ public class SearchPage {
                 .isDisplayed();
     }
 
-//    /**
-//     * Открыть первый результат поиска
-//     */
-//    public void openFirstResult() {
-//        List<WebElement> results = wait.until(
-//                ExpectedConditions.visibilityOfAllElementsLocatedBy(searchResults)
-//        );
-//        results.get(0).click();
-//    }
+    /**
+     * Открыть первый результат поиска
+     */
+    public void openFirstSearchResult() {
+        List<WebElement> results = wait.until(
+                ExpectedConditions.visibilityOfAllElementsLocatedBy(searchResults)
+        );
+        results.get(0).click();
+    }
 }

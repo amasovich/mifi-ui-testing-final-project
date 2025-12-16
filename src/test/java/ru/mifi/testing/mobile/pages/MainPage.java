@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
 public class MainPage {
@@ -29,13 +30,33 @@ public class MainPage {
         this.wait = wait;
     }
 
-    public void skipOnboardingIfPresent() {
-        List<WebElement> skipButtons = driver.findElements(skipButton);
+//    public void skipOnboardingIfPresent() {
+//        List<WebElement> skipButtons = driver.findElements(skipButton);
+//
+//        if (!skipButtons.isEmpty()) {
+//            skipButtons.get(0).click();
+//        }
+//    }
 
-        if (!skipButtons.isEmpty()) {
-            skipButtons.get(0).click();
-        }
+    public void skipOnboardingIfPresent() {
+
+        // Popup "Got it"
+        try {
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            shortWait.until(ExpectedConditions
+                            .elementToBeClickable(By.xpath("//*[@text='Got it']")))
+                    .click();
+        } catch (Exception ignored) {}
+
+        // Feature popup (крестик)
+        try {
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            shortWait.until(ExpectedConditions
+                            .elementToBeClickable(By.xpath("//*[@content-desc='Close']")))
+                    .click();
+        } catch (Exception ignored) {}
     }
+
 
     /**
      * Проверка, что главный экран Wikipedia открыт
