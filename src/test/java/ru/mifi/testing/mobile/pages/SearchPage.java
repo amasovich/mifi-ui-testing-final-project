@@ -2,11 +2,10 @@ package ru.mifi.testing.mobile.pages;
 
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.util.List;
+import java.time.Duration;
 
 public class SearchPage {
 
@@ -21,39 +20,35 @@ public class SearchPage {
     private final By searchResults =
             By.id("org.wikipedia.alpha:id/page_list_item_title");
 
-    public SearchPage(AndroidDriver driver, WebDriverWait wait) {
+    public SearchPage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = wait;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
     /**
-     * Ввод текста в строку поиска
+     * Ввод текста в поле поиска
      */
-    public void searchFor(String text) {
-        WebElement input = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(searchInput)
-        );
-        input.clear();
-        input.sendKeys(text);
+    public void enterSearchQuery(String query) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(searchInput))
+                .sendKeys(query);
     }
 
     /**
-     * Проверка, что результаты поиска появились
+     * Проверка, что результаты поиска отображаются
      */
     public boolean hasResults() {
-        List<WebElement> results = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(searchResults)
-        );
-        return !results.isEmpty();
+        return wait.until(ExpectedConditions
+                        .visibilityOfElementLocated(searchResults))
+                .isDisplayed();
     }
 
-    /**
-     * Открыть первый результат поиска
-     */
-    public void openFirstResult() {
-        List<WebElement> results = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(searchResults)
-        );
-        results.get(0).click();
-    }
+//    /**
+//     * Открыть первый результат поиска
+//     */
+//    public void openFirstResult() {
+//        List<WebElement> results = wait.until(
+//                ExpectedConditions.visibilityOfAllElementsLocatedBy(searchResults)
+//        );
+//        results.get(0).click();
+//    }
 }
