@@ -1,23 +1,21 @@
 package ru.mifi.testing.mobile.tests;
 
-import org.junit.jupiter.api.Test;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 import ru.mifi.testing.mobile.base.BaseMobileTest;
 import ru.mifi.testing.mobile.pages.MainPage;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AppLaunchTest extends BaseMobileTest {
 
     @Test
-    void shouldOpenWikipediaMainScreen() {
+    public void shouldOpenMainScreen() {
 
         MainPage mainPage = new MainPage(driver, wait);
-
         mainPage.skipOnboardingIfPresent();
 
-        assertTrue(
+        Assert.assertTrue(
                 mainPage.isOpened(),
-                "Главный экран Wikipedia не отображается после запуска приложения"
+                "Главный экран Wikipedia не открыт"
         );
     }
 }

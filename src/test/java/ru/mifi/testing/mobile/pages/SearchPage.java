@@ -14,11 +14,9 @@ public class SearchPage {
     private final AndroidDriver driver;
     private final WebDriverWait wait;
 
-    // Поле ввода поиска
     private final By searchInput =
             By.id("org.wikipedia.alpha:id/search_src_text");
 
-    // Результаты поиска
     private final By searchResults =
             By.id("org.wikipedia.alpha:id/page_list_item_title");
 
@@ -27,30 +25,21 @@ public class SearchPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    /**
-     * Ввод текста в поле поиска
-     */
-    public void enterSearchQuery(String query) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(searchInput))
+    public void enterQuery(String query) {
+        wait.until(ExpectedConditions.presenceOfElementLocated(searchInput))
                 .sendKeys(query);
     }
 
-    /**
-     * Проверка, что результаты поиска отображаются
-     */
-    public boolean hasResults() {
-        return wait.until(ExpectedConditions
-                        .visibilityOfElementLocated(searchResults))
-                .isDisplayed();
+    public List<WebElement> getResults() {
+        wait.until(ExpectedConditions.presenceOfElementLocated(searchResults));
+        return driver.findElements(searchResults);
     }
 
-    /**
-     * Открыть первый результат поиска
-     */
-    public void openFirstSearchResult() {
-        List<WebElement> results = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(searchResults)
-        );
-        results.get(0).click();
+    public boolean hasResults() {
+        return !getResults().isEmpty();
+    }
+
+    public void openFirstResult() {
+        getResults().get(0).click();
     }
 }

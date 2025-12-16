@@ -1,20 +1,15 @@
 package ru.mifi.testing.mobile.tests;
 
-import org.junit.jupiter.api.Test;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
+import org.testng.annotations.Test;
 import ru.mifi.testing.mobile.base.BaseMobileTest;
 import ru.mifi.testing.mobile.pages.MainPage;
 import ru.mifi.testing.mobile.pages.SearchPage;
 
-import java.time.Duration;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 public class SearchTest extends BaseMobileTest {
 
     @Test
-    void shouldSearchArticleByQuery() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    public void shouldSearchArticle() {
 
         MainPage mainPage = new MainPage(driver, wait);
         SearchPage searchPage = new SearchPage(driver);
@@ -22,12 +17,11 @@ public class SearchTest extends BaseMobileTest {
         mainPage.skipOnboardingIfPresent();
         mainPage.openSearch();
 
-        searchPage.enterSearchQuery("Java");
+        searchPage.enterQuery("Java");
 
-        assertTrue(
+        Assert.assertTrue(
                 searchPage.hasResults(),
-                "Результаты поиска не отображаются"
+                "Результаты поиска не найдены"
         );
     }
-
 }
